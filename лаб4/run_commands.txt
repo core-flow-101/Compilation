@@ -1,0 +1,4 @@
+cd C:\Users\User\Desktop\kremlev_lab4
+python semantic.py test_cleaned.cpp semantic_output
+python semantic.py bad_semantic_test.cpp
+python compiler.py test.cpp compiler_output

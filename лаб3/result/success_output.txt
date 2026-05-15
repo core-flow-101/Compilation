@@ -1,0 +1,163 @@
+Файл: test_cleaned.cpp
+
+--- Входные данные: поток токенов из ЛР2 ---
+[(OPERATOR, '#'), (KEYWORD, 'include'), (OPERATOR, '<'), (IDENTIFIER, 'iostream'), (OPERATOR, '>'), (OPERATOR, '#'), (KEYWORD, 'include'), (OPERATOR, '<'), (KEYWORD, 'string'), (OPERATOR, '>'), (KEYWORD, 'using'), (KEYWORD, 'namespace'), (KEYWORD, 'std'), (DELIMITER, ';'), (KEYWORD, 'int'), (IDENTIFIER, 'calculate_total'), (DELIMITER, '('), (KEYWORD, 'int'), (IDENTIFIER, 'price'), (DELIMITER, ','), (KEYWORD, 'int'), (IDENTIFIER, 'count'), (DELIMITER, ')'), (DELIMITER, '{'), (KEYWORD, 'int'), (IDENTIFIER, 'total'), (OPERATOR, '='), (IDENTIFIER, 'price'), (OPERATOR, '*'), (IDENTIFIER, 'count'), (DELIMITER, ';'), (KEYWORD, 'return'), (IDENTIFIER, 'total'), (DELIMITER, ';'), (DELIMITER, '}'), (KEYWORD, 'bool'), (IDENTIFIER, 'is_discount_available'), (DELIMITER, '('), (KEYWORD, 'int'), (IDENTIFIER, 'total'), (DELIMITER, ')'), (DELIMITER, '{'), (KEYWORD, 'return'), (IDENTIFIER, 'total'), (OPERATOR, '>'), (CONSTANT_INT, '1000'), (DELIMITER, ';'), (DELIMITER, '}'), (KEYWORD, 'int'), (IDENTIFIER, 'main'), (DELIMITER, '('), (DELIMITER, ')'), (DELIMITER, '{'), (KEYWORD, 'int'), (IDENTIFIER, 'price'), (OPERATOR, '='), (CONSTANT_INT, '250'), (DELIMITER, ';'), (KEYWORD, 'int'), (IDENTIFIER, 'count'), (OPERATOR, '='), (CONSTANT_INT, '6'), (DELIMITER, ';'), (KEYWORD, 'int'), (IDENTIFIER, 'total'), (OPERATOR, '='), (CONSTANT_INT, '0'), (DELIMITER, ';'), (KEYWORD, 'int'), (IDENTIFIER, 'bonus'), (OPERATOR, '='), (CONSTANT_INT, '0'), (DELIMITER, ';'), (KEYWORD, 'string'), (IDENTIFIER, 'status'), (OPERATOR, '='), (CONSTANT_STRING, '"order // not a comment"'), (DELIMITER, ';'), (IDENTIFIER, 'total'), (OPERATOR, '='), (IDENTIFIER, 'calculate_total'), (DELIMITER, '('), (IDENTIFIER, 'price'), (DELIMITER, ','), (IDENTIFIER, 'count'), (DELIMITER, ')'), (DELIMITER, ';'), (KEYWORD, 'if'), (DELIMITER, '('), (IDENTIFIER, 'is_discount_available'), (DELIMITER, '('), (IDENTIFIER, 'total'), (DELIMITER, ')'), (OPERATOR, '&&'), (IDENTIFIER, 'count'), (OPERATOR, '>'), (CONSTANT_INT, '3'), (DELIMITER, ')'), (DELIMITER, '{'), (IDENTIFIER, 'bonus'), (OPERATOR, '='), (CONSTANT_INT, '100'), (DELIMITER, ';'), (IDENTIFIER, 'cout'), (OPERATOR, '<<'), (CONSTANT_STRING, '"Discount available"'), (OPERATOR, '<<'), (IDENTIFIER, 'endl'), (DELIMITER, ';'), (DELIMITER, '}'), (KEYWORD, 'else'), (DELIMITER, '{'), (IDENTIFIER, 'cout'), (OPERATOR, '<<'), (CONSTANT_STRING, '"Discount not available"'), (OPERATOR, '<<'), (IDENTIFIER, 'endl'), (DELIMITER, ';'), (DELIMITER, '}'), (KEYWORD, 'for'), (DELIMITER, '('), (KEYWORD, 'int'), (IDENTIFIER, 'i'), (OPERATOR, '='), (CONSTANT_INT, '0'), (DELIMITER, ';'), (IDENTIFIER, 'i'), (OPERATOR, '<'), (IDENTIFIER, 'count'), (DELIMITER, ';'), (IDENTIFIER, 'i'), (OPERATOR, '++'), (DELIMITER, ')'), (DELIMITER, '{'), (IDENTIFIER, 'cout'), (OPERATOR, '<<'), (CONSTANT_STRING, '"Item number: "'), (OPERATOR, '<<'), (IDENTIFIER, 'i'), (OPERATOR, '+'), (CONSTANT_INT, '1'), (OPERATOR, '<<'), (IDENTIFIER, 'endl'), (DELIMITER, ';'), (DELIMITER, '}'), (KEYWORD, 'while'), (DELIMITER, '('), (IDENTIFIER, 'bonus'), (OPERATOR, '>'), (CONSTANT_INT, '0'), (DELIMITER, ')'), (DELIMITER, '{'), (IDENTIFIER, 'cout'), (OPERATOR, '<<'), (CONSTANT_STRING, '"Bonus value: "'), (OPERATOR, '<<'), (IDENTIFIER, 'bonus'), (OPERATOR, '<<'), (IDENTIFIER, 'endl'), (DELIMITER, ';'), (IDENTIFIER, 'bonus'), (OPERATOR, '='), (IDENTIFIER, 'bonus'), (OPERATOR, '-'), (CONSTANT_INT, '50'), (DELIMITER, ';'), (DELIMITER, '}'), (IDENTIFIER, 'cout'), (OPERATOR, '<<'), (CONSTANT_STRING, '"Status: "'), (OPERATOR, '<<'), (IDENTIFIER, 'status'), (OPERATOR, '<<'), (IDENTIFIER, 'endl'), (DELIMITER, ';'), (IDENTIFIER, 'cout'), (OPERATOR, '<<'), (CONSTANT_STRING, '"Total: "'), (OPERATOR, '<<'), (IDENTIFIER, 'total'), (OPERATOR, '<<'), (IDENTIFIER, 'endl'), (DELIMITER, ';'), (KEYWORD, 'return'), (CONSTANT_INT, '0'), (DELIMITER, ';'), (DELIMITER, '}')]
+
+--- AST ---
+Program
+  Include: iostream
+  Include: string
+  UsingNamespace: std
+  FunctionDecl: calculate_total
+    ReturnType: int
+    Parameters
+      Parameter: price
+        Type: int
+      Parameter: count
+        Type: int
+    Block
+      VarDecl: total
+        Type: int
+        Initializer
+          BinaryExpr: *
+            Identifier: price
+            Identifier: count
+      ReturnStmt
+        Identifier: total
+  FunctionDecl: is_discount_available
+    ReturnType: bool
+    Parameters
+      Parameter: total
+        Type: int
+    Block
+      ReturnStmt
+        BinaryExpr: >
+          Identifier: total
+          ConstantInt: 1000
+  FunctionDecl: main
+    ReturnType: int
+    Parameters
+    Block
+      VarDecl: price
+        Type: int
+        Initializer
+          ConstantInt: 250
+      VarDecl: count
+        Type: int
+        Initializer
+          ConstantInt: 6
+      VarDecl: total
+        Type: int
+        Initializer
+          ConstantInt: 0
+      VarDecl: bonus
+        Type: int
+        Initializer
+          ConstantInt: 0
+      VarDecl: status
+        Type: string
+        Initializer
+          ConstantString: "order // not a comment"
+      AssignStmt
+        Left: total
+        Right
+          CallExpr: calculate_total
+            Arguments
+              Identifier: price
+              Identifier: count
+      IfStmt
+        Condition
+          BinaryExpr: &&
+            CallExpr: is_discount_available
+              Arguments
+                Identifier: total
+            BinaryExpr: >
+              Identifier: count
+              ConstantInt: 3
+        Then
+          Block
+            AssignStmt
+              Left: bonus
+              Right
+                ConstantInt: 100
+            ExpressionStmt
+              BinaryExpr: <<
+                BinaryExpr: <<
+                  Identifier: cout
+                  ConstantString: "Discount available"
+                Identifier: endl
+        Else
+          Block
+            ExpressionStmt
+              BinaryExpr: <<
+                BinaryExpr: <<
+                  Identifier: cout
+                  ConstantString: "Discount not available"
+                Identifier: endl
+      ForStmt
+        Init
+          VarDecl: i
+            Type: int
+            Initializer
+              ConstantInt: 0
+        Condition
+          BinaryExpr: <
+            Identifier: i
+            Identifier: count
+        Update
+          IncrementStmt: i
+        Block
+          ExpressionStmt
+            BinaryExpr: <<
+              BinaryExpr: <<
+                BinaryExpr: <<
+                  Identifier: cout
+                  ConstantString: "Item number: "
+                BinaryExpr: +
+                  Identifier: i
+                  ConstantInt: 1
+              Identifier: endl
+      WhileStmt
+        Condition
+          BinaryExpr: >
+            Identifier: bonus
+            ConstantInt: 0
+        Block
+          ExpressionStmt
+            BinaryExpr: <<
+              BinaryExpr: <<
+                BinaryExpr: <<
+                  Identifier: cout
+                  ConstantString: "Bonus value: "
+                Identifier: bonus
+              Identifier: endl
+          AssignStmt
+            Left: bonus
+            Right
+              BinaryExpr: -
+                Identifier: bonus
+                ConstantInt: 50
+      ExpressionStmt
+        BinaryExpr: <<
+          BinaryExpr: <<
+            BinaryExpr: <<
+              Identifier: cout
+              ConstantString: "Status: "
+            Identifier: status
+          Identifier: endl
+      ExpressionStmt
+        BinaryExpr: <<
+          BinaryExpr: <<
+            BinaryExpr: <<
+              Identifier: cout
+              ConstantString: "Total: "
+            Identifier: total
+          Identifier: endl
+      ReturnStmt
+        ConstantInt: 0
+
+--- ОШИБКИ ---
+Ошибок не найдено.
+
+Синтаксический анализ завершён успешно.
+AST сохранено в файл: ast_ok.txt

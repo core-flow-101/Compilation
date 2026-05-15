@@ -1,0 +1,3 @@
+cd C:\Users\User\Desktop\kremlev_lab3
+python parser.py test_cleaned.cpp ast_ok.txt
+python parser.py bad_syntax_test.cpp

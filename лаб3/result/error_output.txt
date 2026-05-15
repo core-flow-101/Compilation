@@ -1,0 +1,40 @@
+Файл: bad_syntax_test.cpp
+
+--- Входные данные: поток токенов из ЛР2 ---
+[(OPERATOR, '#'), (KEYWORD, 'include'), (OPERATOR, '<'), (IDENTIFIER, 'iostream'), (OPERATOR, '>'), (KEYWORD, 'using'), (KEYWORD, 'namespace'), (KEYWORD, 'std'), (DELIMITER, ';'), (KEYWORD, 'int'), (IDENTIFIER, 'main'), (DELIMITER, '('), (DELIMITER, ')'), (DELIMITER, '{'), (KEYWORD, 'int'), (IDENTIFIER, 'price'), (OPERATOR, '='), (CONSTANT_INT, '250'), (KEYWORD, 'if'), (DELIMITER, '('), (IDENTIFIER, 'price'), (OPERATOR, '>'), (CONSTANT_INT, '1000'), (DELIMITER, '{'), (IDENTIFIER, 'cout'), (OPERATOR, '<<'), (CONSTANT_STRING, '"Discount"'), (OPERATOR, '<<'), (IDENTIFIER, 'endl'), (DELIMITER, ';'), (KEYWORD, 'return'), (CONSTANT_INT, '0'), (DELIMITER, ';')]
+
+--- AST ---
+Program
+  Include: iostream
+  UsingNamespace: std
+  FunctionDecl: main
+    ReturnType: int
+    Parameters
+    Block
+      VarDecl: price
+        Type: int
+        Initializer
+          ConstantInt: 250
+      IfStmt
+        Condition
+          BinaryExpr: >
+            Identifier: price
+            ConstantInt: 1000
+        Then
+          Block
+            ExpressionStmt
+              BinaryExpr: <<
+                BinaryExpr: <<
+                  Identifier: cout
+                  ConstantString: "Discount"
+                Identifier: endl
+            ReturnStmt
+              ConstantInt: 0
+
+--- ОШИБКИ ---
+Ошибка синтаксиса: неожиданный токен. Строка 5, позиция 1. Ожидалось: разделитель ;. Найдено: KEYWORD 'if'.
+Ошибка синтаксиса: неожиданный токен. Строка 5, позиция 18. Ожидалось: разделитель ). Найдено: DELIMITER '{'.
+Ошибка синтаксиса: неожиданный токен. Строка 7, позиция 10. Ожидалось: разделитель }. Найдено: EOF.
+Ошибка синтаксиса: неожиданный токен. Строка 7, позиция 10. Ожидалось: разделитель }. Найдено: EOF.
+
+Синтаксический анализ завершён с ошибками.

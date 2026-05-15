@@ -1,0 +1,17 @@
+Имя | Вид | Тип | Область видимости | Объявлена | Инициализирована | Дополнительно
+--- | --- | --- | --- | --- | --- | ---
+cout | object | stream | global | + | + | built-in output stream
+endl | object | manipulator | global | + | + | built-in stream manipulator
+calculate_total | function | int | global | + | + | params=int,int
+is_discount_available | function | bool | global | + | + | params=int
+main | function | int | global | + | + | params=
+price | parameter | int | calculate_total | + | + | -
+count | parameter | int | calculate_total | + | + | -
+total | variable | int | calculate_total | + | + | -
+total | parameter | int | is_discount_available | + | + | -
+price | variable | int | main | + | + | -
+count | variable | int | main | + | + | -
+total | variable | int | main | + | + | -
+bonus | variable | int | main | + | + | -
+status | variable | string | main | + | + | -
+i | variable | int | for_1 | + | + | -

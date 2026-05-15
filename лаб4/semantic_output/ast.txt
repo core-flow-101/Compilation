@@ -1,0 +1,151 @@
+Program
+  Include: iostream
+  Include: string
+  UsingNamespace: std
+  FunctionDecl: calculate_total
+    ReturnType: int
+    Parameters
+      Parameter: price
+        Type: int
+      Parameter: count
+        Type: int
+    Block
+      VarDecl: total
+        Type: int
+        Initializer
+          BinaryExpr: *
+            Identifier: price
+            Identifier: count
+      ReturnStmt
+        Identifier: total
+  FunctionDecl: is_discount_available
+    ReturnType: bool
+    Parameters
+      Parameter: total
+        Type: int
+    Block
+      ReturnStmt
+        BinaryExpr: >
+          Identifier: total
+          ConstantInt: 1000
+  FunctionDecl: main
+    ReturnType: int
+    Parameters
+    Block
+      VarDecl: price
+        Type: int
+        Initializer
+          ConstantInt: 250
+      VarDecl: count
+        Type: int
+        Initializer
+          ConstantInt: 6
+      VarDecl: total
+        Type: int
+        Initializer
+          ConstantInt: 0
+      VarDecl: bonus
+        Type: int
+        Initializer
+          ConstantInt: 0
+      VarDecl: status
+        Type: string
+        Initializer
+          ConstantString: "order // not a comment"
+      AssignStmt
+        Left: total
+        Right
+          CallExpr: calculate_total
+            Arguments
+              Identifier: price
+              Identifier: count
+      IfStmt
+        Condition
+          BinaryExpr: &&
+            CallExpr: is_discount_available
+              Arguments
+                Identifier: total
+            BinaryExpr: >
+              Identifier: count
+              ConstantInt: 3
+        Then
+          Block
+            AssignStmt
+              Left: bonus
+              Right
+                ConstantInt: 100
+            ExpressionStmt
+              BinaryExpr: <<
+                BinaryExpr: <<
+                  Identifier: cout
+                  ConstantString: "Discount available"
+                Identifier: endl
+        Else
+          Block
+            ExpressionStmt
+              BinaryExpr: <<
+                BinaryExpr: <<
+                  Identifier: cout
+                  ConstantString: "Discount not available"
+                Identifier: endl
+      ForStmt
+        Init
+          VarDecl: i
+            Type: int
+            Initializer
+              ConstantInt: 0
+        Condition
+          BinaryExpr: <
+            Identifier: i
+            Identifier: count
+        Update
+          IncrementStmt: i
+        Block
+          ExpressionStmt
+            BinaryExpr: <<
+              BinaryExpr: <<
+                BinaryExpr: <<
+                  Identifier: cout
+                  ConstantString: "Item number: "
+                BinaryExpr: +
+                  Identifier: i
+                  ConstantInt: 1
+              Identifier: endl
+      WhileStmt
+        Condition
+          BinaryExpr: >
+            Identifier: bonus
+            ConstantInt: 0
+        Block
+          ExpressionStmt
+            BinaryExpr: <<
+              BinaryExpr: <<
+                BinaryExpr: <<
+                  Identifier: cout
+                  ConstantString: "Bonus value: "
+                Identifier: bonus
+              Identifier: endl
+          AssignStmt
+            Left: bonus
+            Right
+              BinaryExpr: -
+                Identifier: bonus
+                ConstantInt: 50
+      ExpressionStmt
+        BinaryExpr: <<
+          BinaryExpr: <<
+            BinaryExpr: <<
+              Identifier: cout
+              ConstantString: "Status: "
+            Identifier: status
+          Identifier: endl
+      ExpressionStmt
+        BinaryExpr: <<
+          BinaryExpr: <<
+            BinaryExpr: <<
+              Identifier: cout
+              ConstantString: "Total: "
+            Identifier: total
+          Identifier: endl
+      ReturnStmt
+        ConstantInt: 0

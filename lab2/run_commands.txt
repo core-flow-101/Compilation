@@ -1,0 +1,3 @@
+cd C:\Users\User\Desktop\kremlev_lab2_cpp
+python lexer.py test_cleaned.cpp result
+python lexer.py bad_test.cpp
